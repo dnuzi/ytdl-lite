@@ -1,7 +1,7 @@
 {
   "name": "ytdl-lite",
-  "version": "1.0.1",
-  "description": "Zero-dependency YouTube downloader & search — MP3/MP4 links, quality selection, file saving, CLI. Works with CommonJS and ESM.",
+  "version": "1.0.2",
+  "description": "Zero-dependency YouTube downloader, search & metadata client — 144p–8K MP4, 320/256/128 MP3, M4A, playlists, channels, async jobs, batch & CLI. Works with CommonJS and ESM.",
   "main": "./index.js",
   "module": "./index.mjs",
   "types": "./types/index.d.ts",
@@ -19,10 +19,10 @@
   "engines": { "node": ">=18" },
   "sideEffects": false,
   "scripts": {
-    "test": "node --test test/",
+    "test": "node --test test/utils.test.js",
     "test:live": "node test.js"
   },
-  "keywords": ["youtube", "playlist", "video-info", "downloader", "search", "ytmp3", "ytmp4", "mp3", "mp4", "scraper", "cli", "esm", "commonjs", "danuzz"],
+  "keywords": ["youtube", "playlist", "channel", "video-info", "downloader", "search", "ytmp3", "ytmp4", "mp3", "mp4", "4k", "8k", "m4a", "cli", "esm", "commonjs", "danuzz"],
   "author": "@DanuZz",
   "license": "MIT",
   "homepage": "https://www.dnuz.top",

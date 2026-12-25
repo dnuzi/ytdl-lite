@@ -29,13 +29,38 @@ test('duration helpers', () => {
 
 test('input validation', async () => {
     await assert.rejects(() => y.ytmp4('https://youtu.be/dQw4w9WgXcQ', '999'), { code: 'INVALID_QUALITY' });
+    await assert.rejects(() => y.ytmp3('https://youtu.be/dQw4w9WgXcQ', 'flac'), { code: 'INVALID_QUALITY' });
     await assert.rejects(() => y.ytmp3(''), { code: 'INVALID_INPUT' });
     await assert.rejects(() => y.getLink('x', 'flac'), { code: 'INVALID_QUALITY' });
+    await assert.rejects(() => y.getChannel('@test', { tab: 'invalid' }), { code: 'INVALID_TAB' });
+    await assert.rejects(() => y.startJob(''), { code: 'INVALID_INPUT' });
+    await assert.rejects(() => y.getJob(''), { code: 'INVALID_INPUT' });
+    await assert.rejects(() => y.batchDownload([]), { code: 'INVALID_INPUT' });
+});
+
+test('v2 quality constants and aliases', () => {
+    assert.ok(y.VIDEO_QUALITIES.includes('144'));
+    assert.ok(y.VIDEO_QUALITIES.includes('2160'));
+    assert.ok(y.VIDEO_QUALITIES.includes('4320'));
+    assert.ok(y.AUDIO_QUALITIES.includes('320'));
+    assert.ok(y.AUDIO_QUALITIES.includes('m4a'));
+    assert.equal(y.QUALITY_ALIASES['4k'], '2160');
+    assert.equal(y.QUALITY_ALIASES['8k'], '4320');
+    assert.equal(y.QUALITY_ALIASES['2k'], '1440');
+    assert.equal(y.DEFAULT_BASE_URL, 'https://ytdl-neww.vercel.app');
+    assert.equal(y.DEFAULT_VERSION, 'v2');
 });
 
 test('ESM wrapper exposes the same API', async () => {
     const esm = await import('../index.mjs');
     assert.equal(esm.ytmp3, y.ytmp3);
+    assert.equal(esm.download, y.download);
+    assert.equal(esm.getAllFormats, y.getAllFormats);
+    assert.equal(esm.getChannel, y.getChannel);
+    assert.equal(esm.suggest, y.suggest);
+    assert.equal(esm.startJob, y.startJob);
+    assert.equal(esm.waitForJob, y.waitForJob);
+    assert.equal(esm.batchDownload, y.batchDownload);
     assert.equal(esm.default, y);
 });
 
