@@ -443,4 +443,20 @@ try {
 <a id="license"></a>
 <h2><img src="https://raw.githubusercontent.com/dnuzi/ytdl-lite/main/assets/icons/license.svg" width="22" height="22" align="absmiddle" alt=""/> &nbsp;License</h2>
 
-MIT &copy; [@DanuZz](https://github.com/dnuzi)
+Released under the [MIT License](LICENSE) &copy; [@DanuZz](https://github.com/dnuzi).
+
+<br/>
+
+<div align="center">
+  <p>
+    <a href="https://github.com/dnuzi/ytdl-lite">GitHub</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.npmjs.com/package/ytdl-lite">npm</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/dnuzi/ytdl-lite/issues">Issues</a> &nbsp;&middot;&nbsp;
+    <a href="https://github.com/dnuzi/ytdl-lite/blob/main/CHANGELOG.md">Changelog</a> &nbsp;&middot;&nbsp;
+    <a href="https://www.dnuz.top">Website</a>
+  </p>
+  <br/>
+  <a href="https://github.com/dnuzi/ytdl-lite">
+    <img src="https://raw.githubusercontent.com/dnuzi/ytdl-lite/main/assets/footer.svg" alt="ytdl-lite v1.0.2 footer" width="100%"/>
+  </a>
+</div>
