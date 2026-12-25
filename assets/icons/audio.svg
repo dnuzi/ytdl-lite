@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00d4ff"/>
+      <stop offset="1" stop-color="#7c5cff"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="10" width="3" height="10" rx="1.5" fill="url(#g)">
+    <animate attributeName="height" values="6;14;6" dur="1.1s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="14;6;14" dur="1.1s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="8.5" y="5" width="3" height="15" rx="1.5" fill="#ff4d6d">
+    <animate attributeName="height" values="14;7;16;14" dur="1.3s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="6;13;4;6" dur="1.3s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="14" y="8" width="3" height="12" rx="1.5" fill="#ffb86b">
+    <animate attributeName="height" values="8;17;8" dur="0.95s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="12;3;12" dur="0.95s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="19.5" y="11" width="3" height="9" rx="1.5" fill="url(#g)">
+    <animate attributeName="height" values="5;12;5" dur="1.2s" repeatCount="indefinite"/>
+    <animate attributeName="y" values="15;8;15" dur="1.2s" repeatCount="indefinite"/>
+  </rect>
+</svg>
