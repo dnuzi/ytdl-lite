@@ -15,7 +15,15 @@
 - `getChannel(input, opts)` — channel metadata and latest uploads (`videos`, `shorts`, `streams`, `playlists`).
 - `startJob(url, quality, opts)`, `getJob(jobId, opts)`, `waitForJob(urlOrJobId, quality, opts)` — async conversion API for 2K/4K/8K and long videos.
 - `batchDownload(inputs, opts)` and `downloadPlaylist(urlOrId, opts)` — concurrency-limited batch downloading.
-- CLI: added `dl`, `all`, `suggest`, `channel`, `job`, `batch`, `--pretty`, `-o/--output`, `-c/--concurrency`, `--type`, `--sort`, `--duration`, `--date`, `--tab`, `--qualities`, `--cursor`, `--resolve`, `--exact`, `--fallback`, `--async`, `--wait`, `--api`, and TTY progress bar with speed & ETA.
+- `compareQualities(input, opts)` — format matrix with `MB/min` metrics and smart picks (`bestOverall`, `bestMobile`, `bestUnder50MB`, `bestUnder25MB`, `bestAudio`).
+- `planDownload(input, opts)` — automatic quality selector for file-size budgets (ideal for Discord/Telegram/WhatsApp bots) with audio fallback.
+- `smartDownload(input, quality, opts)` — resilient downloader with exponential backoff + jitter, auto async-job switching for 2K/4K/8K, and optional `maxSizeMB`.
+- `createQueue({ concurrency })` — `EventEmitter` download manager with `add`, `pause`, `resume`, `clear`, and `getStatus`.
+- `watchChannel(channel, opts)` — live channel upload watcher with `onNewVideo` callback, `checkNow()`, and `stop()`.
+- `exportPlaylist(input, format, opts)` & `serializePlaylist(playlist, format)` — export playlists as `m3u`, `m3u8`, `csv`, `md`, `txt`, or `json`.
+- `getBestThumbnail(input, opts)` — probes CDN for the highest-resolution existing thumbnail (with optional `save: true`).
+- `formatChapters(chapters, format, opts)` — export chapters to `text`, `lrc`, `srt`, `vtt`, `ffmetadata`, or `json`.
+- CLI: added `dl`, `all`, `suggest`, `channel`, `job`, `batch`, `compare`, `plan`, `smart`, `thumb`, `export`, `watch`, `--pretty`, `-o/--output`, `-c/--concurrency`, `--max-mb`, `--prefer`, `--format`, `--interval`, `--type`, `--sort`, `--duration`, `--date`, `--tab`, `--qualities`, `--cursor`, `--resolve`, `--exact`, `--fallback`, `--async`, `--wait`, `--api`, and TTY progress bar with speed & ETA.
 
 ### Removed
 - `lib/innertube.js` and all direct YouTube / third-party scraper code.

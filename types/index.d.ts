@@ -282,10 +282,119 @@ export interface BatchResult {
   results: BatchItemResult[];
 }
 
+export interface QualityComparisonItem {
+  quality: string;
+  label: string;
+  kind: 'video' | 'audio' | string;
+  ext: string;
+  height: number | null;
+  bitrate: number | null;
+  fps: number | null;
+  hdr: boolean;
+  tooLarge: boolean;
+  filesizeBytes: number | null;
+  filesize: string | null;
+  mbPerMinute: number | null;
+}
+
+export interface QualityComparison {
+  status: true;
+  id: string;
+  title: string;
+  channel: string;
+  duration: string;
+  seconds: number;
+  video: QualityComparisonItem[];
+  audio: QualityComparisonItem[];
+  recommendations: {
+    bestOverall: QualityComparisonItem | null;
+    bestMobile: QualityComparisonItem | null;
+    smallestVideo: QualityComparisonItem | null;
+    bestUnder50MB: QualityComparisonItem | null;
+    bestUnder25MB: QualityComparisonItem | null;
+    bestAudio: QualityComparisonItem | null;
+  };
+}
+
+export interface DownloadPlan {
+  status: true;
+  id: string;
+  title: string;
+  duration: string;
+  constraints: {
+    maxSizeMB: number | null;
+    prefer: 'video' | 'audio';
+    minHeight: number | null;
+    maxHeight: number | null;
+  };
+  fits: boolean;
+  fallbackToAudio: boolean;
+  selected: QualityComparisonItem | null;
+  alternatives: QualityComparisonItem[];
+  download?: DownloadResult;
+}
+
+export interface QueueStatus {
+  paused: boolean;
+  concurrency: number;
+  pending: number;
+  active: number;
+  completed: number;
+  failed: number;
+}
+
+export interface DownloadQueue {
+  add(input: string, quality?: string, opts?: Options): Promise<DownloadResult>;
+  pause(): void;
+  resume(): void;
+  clear(): number;
+  getStatus(): QueueStatus;
+  on(event: string, listener: (...args: unknown[]) => void): this;
+  off(event: string, listener: (...args: unknown[]) => void): this;
+  once(event: string, listener: (...args: unknown[]) => void): this;
+}
+
+export interface ChannelWatcher {
+  checkNow(): Promise<SearchResult[]>;
+  getSeenIds(): string[];
+  stop(): void;
+}
+
+export interface ExportPlaylistResult {
+  status: true;
+  id: string;
+  title: string;
+  format: string;
+  count: number;
+  content: string;
+  file: string | null;
+}
+
+export interface BestThumbnailResult {
+  status: true;
+  id: string;
+  quality: 'maxres' | 'standard' | 'high' | 'medium' | 'default' | string;
+  url: string;
+  width: number;
+  height: number;
+  all: Thumbnails;
+  file?: string;
+  size?: number;
+}
+
 export function ytmp3(input: string, quality?: AudioQuality, opts?: Options): Promise<DownloadResult>;
 export function ytmp4(input: string, quality: null, opts?: Options): Promise<AllFormatsResult>;
 export function ytmp4(input: string, quality?: VideoQualityAlias, opts?: Options): Promise<DownloadResult>;
 export function download(input: string, quality?: string, opts?: Options): Promise<DownloadResult>;
+export function smartDownload(input: string, quality?: string, opts?: Options & { maxSizeMB?: number; prefer?: 'video' | 'audio'; maxAttempts?: number }): Promise<DownloadResult>;
+export function compareQualities(input: string, opts?: ApiOptions): Promise<QualityComparison>;
+export function planDownload(input: string, opts?: Options & { maxSizeMB?: number; prefer?: 'video' | 'audio'; minHeight?: number; maxHeight?: number; resolveUrl?: boolean }): Promise<DownloadPlan>;
+export function createQueue(options?: { concurrency?: number; defaults?: Options }): DownloadQueue;
+export function watchChannel(channelInput: string, opts?: ApiOptions & { tab?: ChannelTab; intervalMs?: number; seenIds?: string[]; onNewVideo?: (video: SearchResult, channel: ChannelInfo) => void; onError?: (err: Error) => void }): ChannelWatcher;
+export function serializePlaylist(playlist: PlaylistInfo, format?: 'm3u' | 'm3u8' | 'csv' | 'md' | 'markdown' | 'txt' | 'json'): string;
+export function exportPlaylist(input: string, format?: 'm3u' | 'm3u8' | 'csv' | 'md' | 'markdown' | 'txt' | 'json', opts?: ApiOptions & { limit?: number; all?: boolean; cursor?: string; output?: string; dir?: string; save?: boolean }): Promise<ExportPlaylistResult>;
+export function getBestThumbnail(input: string, opts?: ApiOptions & { save?: boolean; dir?: string; output?: string; filename?: string }): Promise<BestThumbnailResult>;
+export function formatChapters(chapters: Chapter[], format?: 'text' | 'youtube' | 'lrc' | 'srt' | 'vtt' | 'webvtt' | 'ffmetadata' | 'ffmpeg' | 'json', opts?: { totalSeconds?: number; title?: string; artist?: string }): string;
 export function getAllFormats(input: string, opts?: Options & { type?: 'all' | 'video' | 'audio'; qualities?: string[] | string }): Promise<AllFormatsResult>;
 export const ytall: typeof getAllFormats;
 export function search(query: string, opts: SearchOptions & { raw: true }): Promise<SearchResponse>;
@@ -310,6 +419,7 @@ export const AUDIO_QUALITIES: AudioQuality[];
 export const VIDEO_QUALITIES: VideoQuality[];
 export const QUALITY_ALIASES: Record<string, string>;
 export const CHANNEL_TABS: ChannelTab[];
+export const EXPORT_FORMATS: string[];
 export const DEFAULT_BASE_URL: string;
 export const DEFAULT_VERSION: string;
 
@@ -332,6 +442,15 @@ declare const ytdl: {
   ytmp3: typeof ytmp3;
   ytmp4: typeof ytmp4;
   download: typeof download;
+  smartDownload: typeof smartDownload;
+  compareQualities: typeof compareQualities;
+  planDownload: typeof planDownload;
+  createQueue: typeof createQueue;
+  watchChannel: typeof watchChannel;
+  serializePlaylist: typeof serializePlaylist;
+  exportPlaylist: typeof exportPlaylist;
+  getBestThumbnail: typeof getBestThumbnail;
+  formatChapters: typeof formatChapters;
   getAllFormats: typeof getAllFormats;
   ytall: typeof ytall;
   search: typeof search;

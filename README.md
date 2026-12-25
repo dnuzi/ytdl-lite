@@ -218,6 +218,14 @@ const batch = await batchDownload([URL, 'believer imagine dragons'], {
 | `resolve(input, opts?)` | `/api/v2/search` | Resolve a URL or plain search query into a single video object |
 | `getLink(url, format?, opts?)` | `/api/v2/*` | Return only the direct `downloadUrl` string |
 | `saveFile(url, filePath, opts?)` | direct stream | Stream any URL to disk with `downloaded`, `total`, `percent`, `speed`, `etaSeconds` |
+| `compareQualities(input, opts?)` | `/api/v2/info` | Format comparison matrix with `mbPerMinute` and smart picks (`bestMobile`, `bestUnder25MB`, `bestUnder50MB`, `bestOverall`) |
+| `planDownload(input, opts?)` | `/api/v2/info` | Auto-select the highest quality fitting a `maxSizeMB` / height budget (great for Discord/Telegram bots) |
+| `smartDownload(input, quality?, opts?)` | `/api/v2/*` | Resilient downloader with exponential backoff + jitter, auto fallback, and auto async-jobs for 2K/4K/8K |
+| `createQueue(opts?)` | local manager | `EventEmitter` download queue with `add`, `pause`, `resume`, `clear`, `getStatus`, and live events |
+| `watchChannel(channel, opts?)` | `/api/v2/channel` | Live upload watcher polling a channel and firing `onNewVideo(video, channel)` with `.stop()` |
+| `exportPlaylist(input, format?, opts?)` | `/api/v2/playlist` | Export playlists to `m3u`, `m3u8`, `csv`, `md`, `txt`, or `json` (optional file save) |
+| `getBestThumbnail(input, opts?)` | CDN probe | Find and optionally save the highest-resolution existing thumbnail (`maxres` down to `default`) |
+| `formatChapters(chapters, format?, opts?)` | pure utility | Convert chapters to `text`, `lrc`, `srt`, `vtt`, `ffmetadata` (ffmpeg), or `json` |
 
 <details>
 <summary><strong>Audio &amp; Video Qualities</strong></summary>
@@ -323,6 +331,14 @@ ytdl job "https://youtu.be/dQw4w9WgXcQ" -q 2160p
 ytdl job status <jobId>
 ytdl job "https://youtu.be/dQw4w9WgXcQ" -q 2160p --wait --save -d ./4k
 ytdl batch links.txt -q mp3 --save -c 4 -d ./downloads
+
+# Pro workflows: quality matrix, bot size-budget planner, resilient downloader
+ytdl compare "https://youtu.be/dQw4w9WgXcQ" --pretty
+ytdl plan "https://youtu.be/dQw4w9WgXcQ" --max-mb 25 --resolve --pretty
+ytdl smart "https://youtu.be/dQw4w9WgXcQ" -q 4k --save -d ./4k
+ytdl thumb "https://youtu.be/dQw4w9WgXcQ" --save -d ./covers
+ytdl export "PLrAXtmErZgOeiKm4sgNOknGvNjby9efdf" --format m3u --all -o playlist.m3u
+ytdl watch "@RickAstleyYT" --tab videos --interval 60
 ```
 
 > Omit `--pretty` to get clean JSON on `stdout` (progress bars render to `stderr` on TTYs, so piping to `jq` always stays clean).
